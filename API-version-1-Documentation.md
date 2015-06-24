@@ -143,59 +143,6 @@ Get details of a team.
         }
     }
 
-# `GET /v1/leagues/:league-id/teams/:team-id/vs/:team-id`
-
-Get a list of games between two teams.
-
-
-    {
-        'page': 1,
-        'page_size': 20,
-        'num_items': 269,
-        'num_pages': 14,
-        'games': [
-            {
-                'id': 'carlton-vs-richmond',
-                'start': '2015-04-02 19:20:00+11:00'
-                'venue': {
-                    'id': 'mcg',
-                    'name': 'Melbourne Cricket Ground'
-                }
-                'team_1': {
-                    'id': 'carlton',
-                    'name': 'Carlton',
-                    'colours': ['navy', 'white'],
-                    'url': 'http://api.ft.net/api/v1/leagues/afl/seasons/2015/teams/carlton'
-                },
-                'team_2': {
-                    'id': 'richmond',
-                    'name': 'Richmond',
-                    'colours': ['yellow', 'black'],,
-                    'url': 'http://api.ft.net/api/v1/leagues/afl/seasons/2015/teams/richmond'
-                },
-                'result': {
-                    'winner': 'team_2',
-                    'team_1_score': 78,
-                    'team_1_score_details': {
-                        'quarter-time': {'goals': 4, 'behinds': 7, 'total': 31}
-                        'half-time': {'goals': 6, 'behinds': 9, 'total': 45}
-                        'three-quarter-time': {'goals': 6, 'behinds': 12, 'total': 48}
-                        'full-time': {'goals': 11, 'behinds': 12, 'total': 78}
-                    }
-                    'team_2_score': 105,
-                    'team_2_score_details': {
-                        'quarter-time': {'goals': 2, 'behinds': 3, 'total': 15}
-                        'half-time': {'goals': 7, 'behinds': 10, 'total': 52}
-                        'three-quarter-time': {'goals': 9, 'behinds': 13, 'total': 67}
-                        'full-time': {'goals': 15, 'behinds': 15, 'total': 105}
-                    }
-                }
-                'url': 'http://api.ft.net/api/v1/leagues/afl/seasons/2015/games/carlton-vs-richmond'
-            },
-            …
-        ]
-    }
-
 # `POST /v1/leagues/:league-id/teams`
 
 Create a new team.
@@ -331,7 +278,8 @@ List games in a season.
                         'full-time': {'goals': 15, 'behinds': 15, 'total': 105}
                     }
                 }
-                'url': 'http://api.ft.net/api/v1/leagues/afl/seasons/2015/games/carlton-vs-richmond'
+                'url': 'http://api.ft.net/api/v1/leagues/afl/seasons/2015/games/carlton-vs-richmond',
+                'season_url': 'http://api.ft.net/api/v1/leagues/afl/seasons/2015'
             }
         }
     }
@@ -376,7 +324,8 @@ Get details of a game.
                 'full-time': {'goals': 15, 'behinds': 15, 'total': 105}
             }
         }
-        'url': 'http://api.ft.net/api/v1/leagues/afl/seasons/2015/games/carlton-vs-richmond'
+        'url': 'http://api.ft.net/api/v1/leagues/afl/seasons/2015/games/carlton-vs-richmond',
+        'season_url': 'http://api.ft.net/api/v1/leagues/afl/seasons/2015'
     }
 
 # `POST /v1/leagues/:league-id/seasons/:season-id/games`
@@ -419,6 +368,59 @@ The request body should be a JSON object like the following:
     }
 
 The response will be a 303 redirect to the updated season.
+
+# `GET /v1/leagues/:league-id/teams/:team-id/vs/:team-id`
+
+Get a list of games between two teams.
+
+    {
+        'page': 1,
+        'page_size': 20,
+        'num_items': 269,
+        'num_pages': 14,
+        'games': [
+            {
+                'id': 'carlton-vs-richmond',
+                'start': '2015-04-02 19:20:00+11:00'
+                'venue': {
+                    'id': 'mcg',
+                    'name': 'Melbourne Cricket Ground'
+                }
+                'team_1': {
+                    'id': 'carlton',
+                    'name': 'Carlton',
+                    'colours': ['navy', 'white'],
+                    'url': 'http://api.ft.net/api/v1/leagues/afl/seasons/2015/teams/carlton'
+                },
+                'team_2': {
+                    'id': 'richmond',
+                    'name': 'Richmond',
+                    'colours': ['yellow', 'black'],,
+                    'url': 'http://api.ft.net/api/v1/leagues/afl/seasons/2015/teams/richmond'
+                },
+                'result': {
+                    'winner': 'team_2',
+                    'team_1_score': 78,
+                    'team_1_score_details': {
+                        'quarter-time': {'goals': 4, 'behinds': 7, 'total': 31}
+                        'half-time': {'goals': 6, 'behinds': 9, 'total': 45}
+                        'three-quarter-time': {'goals': 6, 'behinds': 12, 'total': 48}
+                        'full-time': {'goals': 11, 'behinds': 12, 'total': 78}
+                    }
+                    'team_2_score': 105,
+                    'team_2_score_details': {
+                        'quarter-time': {'goals': 2, 'behinds': 3, 'total': 15}
+                        'half-time': {'goals': 7, 'behinds': 10, 'total': 52}
+                        'three-quarter-time': {'goals': 9, 'behinds': 13, 'total': 67}
+                        'full-time': {'goals': 15, 'behinds': 15, 'total': 105}
+                    }
+                }
+                'url': 'http://api.ft.net/api/v1/leagues/afl/seasons/2015/games/carlton-vs-richmond',
+                'season_url': 'http://api.ft.net/api/v1/leagues/afl/seasons/2015'
+            },
+            …
+        ]
+    }
 
 # `GET /v1/leagues/:league-id/season/:season-id/teams`
 
