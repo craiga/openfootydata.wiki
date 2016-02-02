@@ -1,18 +1,12 @@
 # Pagination
 
-List pages all implement pagination.
+List pages all implement pagination as provided by [Django REST Framework](http://www.django-rest-framework.org/api-guide/pagination/).
 
 Pagination results will include the following:
 
- * `page`, the current page being displayed
- * `page_size`, number of items per page
- * `num_items`, the total number of items
- * `num_pages`, the total number of pages
-
-Each of these pages will respect the following query string parameters:
-
- * `page`, the page of results to retrieve
- * `per_page`, the number of items to retrieve in each page
+ * `count`, the total number of items
+ * `next`, the URL of the next page of items or `null`
+ * `prev`, the URL of the previous page of items or `null`
 
 # API Keys
 
@@ -27,11 +21,10 @@ Not all API keys will have permission to perform all operations. It's envisaged 
 List leagues.
 
     {
-        'page': 1,
-        'page_size': 20,
-        'num_items': 2,
-        'num_pages': 1,
-        'leagues': {
+        'count': 2,
+        'next': null,
+        'previous': null,
+        'results': [
             'afl': {
                 'id': 'afl',
                 'name': 'Australian Football League',
@@ -527,7 +520,6 @@ The request body should be a JSON object like the following:
     }
 
 The response will be a 303 redirect to the updated venue.
-
 
 
 
