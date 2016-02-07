@@ -25,19 +25,18 @@ List leagues.
         'next': null,
         'previous': null,
         'results': [
-            'afl': {
+            {
                 'id': 'afl',
                 'name': 'Australian Football League',
                 'url': 'http://api.ft.net/api/v1/leagues/afl',
                 'seasons': 'http://api.ft.net/api/v1/leagues/afl/seasons'
-            }
-            'vfl': {
+            }, {
                 'id': 'vfl',
                 'name': 'Victorian Football League',
                 'url': 'http://api.ft.net/api/v1/leagues/vfl',
                 'seasons': 'http://api.ft.net/api/v1/leagues/vfl/seasons'
             }
-        }
+        ]
     }
 
 # `GET /v1/leagues/:league-id`
@@ -63,7 +62,7 @@ The request body should be a JSON object like the following:
         'name': 'South Australian National Football League'
     }
 
-The response will be a 303 redirect to the newly created league.
+The response will be have status `201` and have a `Location` header pointing to the new league.
 
 # `PUT /v1/leagues/:league-id`
 
@@ -72,23 +71,25 @@ Update an existing league.
 The request body should be a JSON object like the following:
 
     {
-        'id': 'sanfl',
         'name': 'South Australian National Football League'
     }
 
-The response will be a 303 redirect to the updated league.
+# `DELETE /v1/leagues/:league-id`
+
+Delete an existing league.
+
+The response will be have status `204 No Content`.
 
 # `GET /v1/leagues/:league-id/teams`
 
 Get a list of teams in a league.
 
     {
-        'page': 1,
-        'page_size': 20,
-        'num_items': 21,
-        'num_pages': 2,
-        'teams': {
-            'carlton': {
+        'count': 18,
+        'next': null,
+        'previous': null,
+        'results': [
+            {
                 'id': 'carlton',
                 'name': 'Carlton',
                 'colours': ['navy', 'white'],
@@ -100,8 +101,7 @@ Get a list of teams in a league.
                     '2015-nab-cup': 'http://api.ft.net/api/v1/leagues/afl/seasons/2015-nab-cup/teams/carlton',
                     '2015': 'http://api.ft.net/api/v1/leagues/afl/seasons/2015-nab-cup/teams/carlton'
                 }
-            },
-            'richmond': {
+            }, {
                 'id': 'richmond',
                 'name': 'Richmond',
                 'colours': ['yellow', 'black'],
@@ -169,24 +169,22 @@ The response will be a 303 redirect to the updated team.
 Get list of seasons in a league.
 
     {
-        'page': 1,
-        'page_size': 20,
-        'num_items': 2,
-        'num_pages': 1,
-        'seasons': {
-            '2015-nab-cup': {
+        'count': 2,
+        'next': null,
+        'previous': null,
+        'results': [
+            {
                 'id': '2015-nab-cup',
                 'name': '2015 NAB Cup',
                 'url': 'http://api.ft.net/api/v1/leagues/afl/seasons/2015-nab-cup',
                 'games': 'http://api.ft.net/api/v1/leagues/afl/seasons/2015-nab-cup/games'
-            }
-            '2015': {
+            }, {
                 'id': '2015',
                 'name': '2015 Premiership Season',
                 'url': 'http://api.ft.net/api/v1/leagues/afl/seasons/2015',
                 'games': 'http://api.ft.net/api/v1/leagues/afl/seasons/2015/games'
             }
-        }
+        ]
     }
 
 # `GET /v1/leagues/:league-id/seasons/:season-id`
@@ -231,12 +229,11 @@ The response will be a 303 redirect to the updated season.
 List games in a season.
 
     {
-        'page': 1,
-        'page_size': 20,
-        'num_items': 207,
-        'num_pages': 11,
-        'games': {
-            'carlton-vs-richmond': {
+        'count': 123,
+        'next': null,
+        'previous': null,
+        'results': [
+            {
                 'id': 'carlton-vs-richmond',
                 'start': '2015-04-02 19:20:00+11:00'
                 'venue': {
@@ -273,8 +270,8 @@ List games in a season.
                 }
                 'url': 'http://api.ft.net/api/v1/leagues/afl/seasons/2015/games/carlton-vs-richmond',
                 'season_url': 'http://api.ft.net/api/v1/leagues/afl/seasons/2015'
-            }
-        }
+                }, …
+        ]
     }
 
 # `GET /v1/leagues/:league-id/seasons/:season-id/games/:game-id`
@@ -367,11 +364,10 @@ The response will be a 303 redirect to the updated season.
 Get a list of games between two teams.
 
     {
-        'page': 1,
-        'page_size': 20,
-        'num_items': 269,
-        'num_pages': 14,
-        'games': [
+        'count': 18,
+        'next': null,
+        'previous': null,
+        'results': [
             {
                 'id': 'carlton-vs-richmond',
                 'start': '2015-04-02 19:20:00+11:00'
@@ -420,12 +416,11 @@ Get a list of games between two teams.
 Get a list of teams in a season.
 
     {
-        'page': 1,
-        'page_size': 20,
-        'num_items': 18,
-        'num_pages': 1,
-        'teams': {
-            'carlton': {
+        'count': 18,
+        'next': null,
+        'previous': null,
+        'results': [
+            {
                 'id': 'carlton',
                 'name': 'Carlton',
                 'colours': ['navy', 'white'],
@@ -463,19 +458,17 @@ Get details about a team in a season.
 Get list of venues.
 
     {
-        'page': 1,
-        'page_size': 20,
-        'num_items': 2,
-        'num_pages': 1,
-        'venues': {
-            'mgc': {
+        'count': 2,
+        'next': null,
+        'previous': null,
+        'results': [
+            {
                 'id': 'mcg',
                 'name': 'Melbourne Cricket Ground',
                 'location': {'lon': '37°49′12″S', 'lat': '144°59′0″E'},
                 'address': 'Brunton Avenue, Richmond VIC 3002',
                 'url': 'http://api.ft.net/api/v1/venues/mcg'
-            }
-            'eureka': {
+            }, {
                 'id': 'eureka',
                 'name': 'Eureka Stadium',
                 'url': 'http://api.ft.net/api/v1/venues/eureka'
