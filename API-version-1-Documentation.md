@@ -1,3 +1,5 @@
+This documentation will need to be re-written now that it's making use of [Django REST Framework](http://www.django-rest-framework.org/). Many of the assumptions made here assumed a roll-your-own API, which isn't what this is anymore.
+
 # Pagination
 
 List pages all implement pagination as provided by [Django REST Framework](http://www.django-rest-framework.org/api-guide/pagination/).
@@ -513,7 +515,6 @@ The request body should be a JSON object like the following:
     }
 
 The response will be a 303 redirect to the updated venue.
-
 
 
 
